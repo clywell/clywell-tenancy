@@ -14,7 +14,7 @@ public class ClaimsTenantResolverTests
     [Fact]
     public async Task ResolveAsync_AuthenticatedWithTidClaim_ReturnsTenantInfo()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var context = CreateAuthenticatedContext(
             new Claim(TenantClaimTypes.TenantId, tenantId.ToString()));
 
@@ -27,7 +27,7 @@ public class ClaimsTenantResolverTests
     [Fact]
     public async Task ResolveAsync_AuthenticatedWithFallbackClaim_ReturnsTenantInfo()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var context = CreateAuthenticatedContext(
             new Claim(TenantClaimTypes.TenantIdAlternate, tenantId.ToString()));
 
@@ -40,7 +40,7 @@ public class ClaimsTenantResolverTests
     [Fact]
     public async Task ResolveAsync_AuthenticatedWithTenantNameClaim_SetsTenantName()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var context = CreateAuthenticatedContext(
             new Claim(TenantClaimTypes.TenantId, tenantId.ToString()),
             new Claim(TenantClaimTypes.TenantName, "Acme Corp"));
@@ -53,7 +53,7 @@ public class ClaimsTenantResolverTests
     [Fact]
     public async Task ResolveAsync_AuthenticatedWithNoTenantNameClaim_TenantNameIsNull()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var context = CreateAuthenticatedContext(
             new Claim(TenantClaimTypes.TenantId, tenantId.ToString()));
 

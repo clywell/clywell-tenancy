@@ -9,7 +9,7 @@ public class TenantLogEnricherTests
     [Fact]
     public void Enrich_WhenTenantResolved_AddsTenantIdProperty()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var tenantContext = new TenantContext();
         tenantContext.SetTenant(new TenantInfo(tenantId, "Acme"));
 
@@ -32,7 +32,7 @@ public class TenantLogEnricherTests
     public void Enrich_WhenTenantResolved_AddsTenantNameProperty()
     {
         var tenantContext = new TenantContext();
-        tenantContext.SetTenant(new TenantInfo(Guid.NewGuid(), "Acme"));
+        tenantContext.SetTenant(new TenantInfo(Guid.CreateVersion7(), "Acme"));
 
         var enricher = new TenantLogEnricher(tenantContext);
         var logEvent = CreateLogEvent();
@@ -66,7 +66,7 @@ public class TenantLogEnricherTests
     [Fact]
     public void Enrich_WithNullTenantName_OnlyAddsTenantId()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var tenantContext = new TenantContext();
         tenantContext.SetTenant(new TenantInfo(tenantId));
 

@@ -16,7 +16,7 @@ public class TenantContextTests
     public void SetTenant_WithIdOnly_SetsIdAndResolved()
     {
         var context = new TenantContext();
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
 
         context.SetTenant(new TenantInfo(tenantId));
 
@@ -29,7 +29,7 @@ public class TenantContextTests
     public void SetTenant_WithIdAndName_SetsBothProperties()
     {
         var context = new TenantContext();
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         const string tenantName = "Acme Corp";
 
         context.SetTenant(new TenantInfo(tenantId, tenantName));
@@ -42,8 +42,8 @@ public class TenantContextTests
     public void SetTenant_CalledTwice_OverwritesPreviousValues()
     {
         var context = new TenantContext();
-        var firstTenantId = Guid.NewGuid();
-        var secondTenantId = Guid.NewGuid();
+        var firstTenantId = Guid.CreateVersion7();
+        var secondTenantId = Guid.CreateVersion7();
 
         context.SetTenant(new TenantInfo(firstTenantId, "First"));
         context.SetTenant(new TenantInfo(secondTenantId, "Second"));
@@ -56,7 +56,7 @@ public class TenantContextTests
     public void SetTenant_StoresFullTenantInfo()
     {
         var context = new TenantContext();
-        var tenantInfo = new TenantInfo(Guid.NewGuid(), "Acme Corp");
+        var tenantInfo = new TenantInfo(Guid.CreateVersion7(), "Acme Corp");
 
         context.SetTenant(tenantInfo);
 
@@ -67,7 +67,7 @@ public class TenantContextTests
     public void ITenantContext_ExposesSetValues()
     {
         var context = new TenantContext();
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         context.SetTenant(new TenantInfo(tenantId, "My Tenant"));
 
         ITenantContext iface = context;

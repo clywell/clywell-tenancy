@@ -13,7 +13,7 @@ public class TenantResolutionMiddlewareTests
     [Fact]
     public async Task InvokeAsync_ResolverReturnsTenantInfo_SetsTenantContext()
     {
-        var tenantId = Guid.NewGuid();
+        var tenantId = Guid.CreateVersion7();
         var resolver = ResolverReturning(new TenantInfo(tenantId, "Acme"));
         var tenantContext = new TenantContext();
         var middleware = new TenantResolutionMiddleware(_ => Task.CompletedTask);
@@ -57,7 +57,7 @@ public class TenantResolutionMiddlewareTests
     [Fact]
     public async Task InvokeAsync_AlwaysCallsNext_EvenWhenResolverSucceeds()
     {
-        var resolver = ResolverReturning(new TenantInfo(Guid.NewGuid()));
+        var resolver = ResolverReturning(new TenantInfo(Guid.CreateVersion7()));
         var tenantContext = new TenantContext();
         var nextCalled = false;
         var middleware = new TenantResolutionMiddleware(_ =>
